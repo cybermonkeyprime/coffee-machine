@@ -82,20 +82,31 @@ class ResourceValidator:
             for key, value in self.ingredients.items()
         )
 
+    def invalid_resource_type(self, name: str) -> bool:
+        return name.title() not in self.valid_resource_keys
+
+    def invalid_resource_quantity(self, name: str, quantity: int) -> bool:
+        return quantity > RESOURCES.get(name.lower(), 0)
+
     def validate_resource(self, *, name: str, quantity: int) -> bool:
 
-        if (titlized_name := name.title()) not in self.valid_resource_keys:
-            self.on_error(
+        titlized_name: str = name.title()
+
+        if self.invalid_resource_type(name):
+            message: str = (
                 f"{titlized_name} not found in {self.valid_resource_keys}"
             )
+            error_response(message)
             return False
 
-        if quantity > RESOURCES.get(name.lower(), 0):
-            self.on_error(f"Sorry, there is not enough {titlized_name}.")
+        if self.invalid_resource_quantity(name=name, quantity=quantity):
+            message: str = f"Sorry, there is not enough {titlized_name}."
+            error_response(message)
             return False
 
         return True
 
-    @DecoratorType.PRINT_IN_RED()
-    def on_error(self, *, message):
-        return message
+
+@DecoratorType.PRINT_IN_RED()
+def error_response(*, message):
+    return message
