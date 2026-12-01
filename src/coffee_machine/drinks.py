@@ -4,7 +4,7 @@ from enum import Enum
 
 from .cursor_ctrl import move_cursor_up
 from .ingredients import Ingredients, UnitType
-from .style.decorator_type import DecoratorType
+from .style.decorator_type import ColorType
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -90,7 +90,7 @@ def get_drink_ingredients(*, drink: str) -> Ingredients:
     return DRINK_CONFIG[drink].ingredients
 
 
-@DecoratorType.PRINT_IN_WHITE()
+@ColorType.WHITE.print(endlines=2)
 def drink_price(drink: DrinkType) -> str:
     return f"{drink.name.title()}: ${drink.value.price:.2f}"
 
