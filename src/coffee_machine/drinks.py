@@ -39,7 +39,7 @@ DRINK_CONFIG: frozendict[str, ItemSpec] = frozendict(
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DrinkIngredientRenderer:
-    from .style.decorator_type import DecoratorType
+    from .style.decorator_type import ColorType
 
     drink: str
     ingredient: str
@@ -65,7 +65,8 @@ class DrinkIngredientRenderer:
         item_ingredients: Ingredients = get_drink_ingredients(drink=self.drink)
         return item_ingredients.get(self.ingredient) or 0
 
-    @DecoratorType.PRINT_IN_YELLOW()
+    # DecoratorType.PRINT_IN_YELLOW()
+    @ColorType.YELLOW.print()
     def render(self) -> str:
         return (
             self.render_wo_description()

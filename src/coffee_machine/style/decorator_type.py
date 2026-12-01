@@ -49,7 +49,7 @@ class ColorType(Enum):
         )
 
 
-class DecoratorType(Enum):
+class _DecoratorType(Enum):
     FIGLETIZE_TITLE = decorator.StyledFigletPrinter(
         font=FontType.SLANT, use_output=True, style=RichColors.YELLOW
     )
