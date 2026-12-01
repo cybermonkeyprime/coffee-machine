@@ -13,7 +13,6 @@ print_in_color: partial[Callable] = partial(
 input_in_color: partial[Callable] = partial(
     decorator.StylizedIndentPrinter, indent=2, use_output=False
 )
-padded_print: partial[Callable] = partial(print_in_color, begin="", end="\n\n")
 
 
 class ColorType(Enum):
