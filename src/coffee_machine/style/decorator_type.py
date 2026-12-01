@@ -43,6 +43,11 @@ class ColorType(Enum):
     def colorize(self) -> decorator.Colorizer:
         return decorator.Colorizer(style=self.value)
 
+    def figletize(self):
+        return decorator.StyledFigletPrinter(
+            font=FontType.SLANT, use_output=True, style=self.value
+        )
+
 
 class DecoratorType(Enum):
     FIGLETIZE_TITLE = decorator.StyledFigletPrinter(
