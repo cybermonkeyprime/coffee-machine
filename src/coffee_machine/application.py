@@ -24,12 +24,13 @@ class Status:
 class StrType(StrEnum):
     INVALID_OPTION = "Please select a valid option."
     REQUEST_ORDER = "What would you like? "
+    # ({'/'.join(DRINK_CONFIG.keys())}): "
 
     def render(self) -> str:
         decorator_map: frozendict[StrType, Callable] = frozendict(
             {  # pyrefly: ignore [bad-argument-count]
                 StrType.INVALID_OPTION: ColorType.RED.print(endlines=2),
-                StrType.REQUEST_ORDER: ColorType.GREEN.print(endlines=2),
+                StrType.REQUEST_ORDER: ColorType.GREEN.colorize(),
             }
         )
         decorator: Callable | None = decorator_map.get(self)
