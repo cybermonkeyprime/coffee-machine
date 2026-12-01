@@ -4,7 +4,7 @@ from enum import Enum
 
 from ..cursor_ctrl import move_cursor_up
 from ..prompt import get_prompt
-from ..style.decorator_type import DecoratorType
+from ..style.decorator_type import ColorType
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -12,7 +12,7 @@ class Denomination:
     coin_type: CoinType
     price: Decimal
 
-    @DecoratorType.INPUT_IN_YELLOW()
+    @ColorType.YELLOW.input()
     def get_input_request(self) -> str:
         return f"How many {self.coin_type.name.title()}? "
 
@@ -65,7 +65,7 @@ def calculate_total_inserted() -> Decimal:
     return max(total, Decimal(value="0"))
 
 
-@DecoratorType.PRINT_IN_WHITE()
+@ColorType.WHITE.print(endlines=2)
 def request_coinage() -> str:
     return "Please insert coins or bills:"
 
