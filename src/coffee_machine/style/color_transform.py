@@ -15,7 +15,7 @@ input_in_color: partial[Callable] = partial(
 )
 
 
-class TextTransform(Enum):
+class ColorTransform(Enum):
     RED = RichColors.BOLD_RED
     YELLOW = RichColors.YELLOW
     GREEN = RichColors.BOLD_GREEN
