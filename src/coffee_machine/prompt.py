@@ -2,7 +2,7 @@ from typing import overload
 
 from rich.console import Console
 
-from .style.style_type import StyleType
+from .style.text_transform import TextTransform
 
 TARGET_TYPE: type[TARGET_TYPE] = type[int | str]
 
@@ -46,7 +46,7 @@ def invalid_input_response(*, target_type: type[int]) -> str: ...
 def invalid_input_response(*, target_type: type[str]) -> str: ...
 
 
-@StyleType.RED.print(endlines=2)
+@TextTransform.RED.print(endlines=2)
 def invalid_input_response(target_type: TARGET_TYPE) -> str:
     output_type: str = "numbers" if target_type is int else "text"
     return f"Invalid option! Please enter only {output_type}."

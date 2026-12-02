@@ -4,7 +4,7 @@ from enum import Enum
 
 from .cursor_ctrl import move_cursor_up
 from .ingredients import Ingredients, UnitType
-from .style.style_type import StyleType
+from .style.text_transform import TextTransform
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -39,7 +39,7 @@ DRINK_CONFIG: frozendict[str, ItemSpec] = frozendict(
 
 @dataclass(frozen=True, slots=True, kw_only=True)
 class DrinkIngredientRenderer:
-    from .style.style_type import StyleType
+    from .style.text_transform import TextTransform
 
     drink: str
     ingredient: str
@@ -66,7 +66,7 @@ class DrinkIngredientRenderer:
         return item_ingredients.get(self.ingredient) or 0
 
     # DecoratorType.PRINT_IN_YELLOW()
-    @StyleType.YELLOW.print()
+    @TextTransform.YELLOW.print()
     def render(self) -> str:
         return (
             self.render_wo_description()
@@ -91,7 +91,7 @@ def get_drink_ingredients(*, drink: str) -> Ingredients:
     return DRINK_CONFIG[drink].ingredients
 
 
-@StyleType.WHITE.print(endlines=2)
+@TextTransform.WHITE.print(endlines=2)
 def drink_price(drink: DrinkType) -> str:
     return f"{drink.name.title()}: ${drink.value.price:.2f}"
 

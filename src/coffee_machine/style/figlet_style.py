@@ -1,5 +1,5 @@
 from enum import StrEnum, auto
 
 
-class FontType(StrEnum):
+class FigletStyle(StrEnum):
     SLANT = auto()

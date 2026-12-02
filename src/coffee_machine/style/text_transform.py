@@ -3,7 +3,7 @@ from enum import Enum
 from functools import partial
 
 from . import decorator
-from .decorator.figletizer import FontType
+from .figlet_style import FigletStyle
 from .rich_colors import RichColors
 
 print_in_color: partial[Callable] = partial(
@@ -15,7 +15,7 @@ input_in_color: partial[Callable] = partial(
 )
 
 
-class StyleType(Enum):
+class TextTransform(Enum):
     RED = RichColors.BOLD_RED
     YELLOW = RichColors.YELLOW
     GREEN = RichColors.BOLD_GREEN
@@ -33,7 +33,7 @@ class StyleType(Enum):
 
     def figletize(self) -> decorator.StyledFigletPrinter:
         return decorator.StyledFigletPrinter(
-            font=FontType.SLANT, use_output=True, style=self.value
+            font=FigletStyle.SLANT, use_output=True, style=self.value
         )
 
 

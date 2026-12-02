@@ -1,6 +1,6 @@
 from enum import Enum
 
-from ..style.style_type import StyleType
+from ..style.text_transform import TextTransform
 
 
 class SoftwareVersion(Enum):
@@ -16,6 +16,6 @@ class SoftwareVersion(Enum):
         }
 
     @classmethod
-    @StyleType.YELLOW.figletize()
+    @TextTransform.YELLOW.figletize()
     def header(cls) -> str:
         return cls.TITLE.value

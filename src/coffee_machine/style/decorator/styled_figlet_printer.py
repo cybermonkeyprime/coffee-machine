@@ -3,7 +3,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import wraps
 
-from ..fonts import FontType
+from ..figlet_style import FigletStyle
 from ..rich_colors import RichColors
 from .protocol.decorator_protocols import GenericDecorator
 
@@ -13,7 +13,7 @@ class StyledFigletPrinter(GenericDecorator):
     """Decorator for printing styled figlet text."""
 
     style: RichColors = RichColors.YELLOW
-    font: FontType = FontType.SLANT
+    font: FigletStyle = FigletStyle.SLANT
     end: str = "\n"
     use_output: bool = False
 
@@ -32,7 +32,7 @@ class StyledFigletPrinter(GenericDecorator):
 
 
 @StyledFigletPrinter(
-    style=RichColors.YELLOW, font=FontType.SLANT, use_output=True
+    style=RichColors.YELLOW, font=FigletStyle.SLANT, use_output=True
 )
 def welcome_message() -> str:
     """Returns a welcome message for the OTA Installer."""
