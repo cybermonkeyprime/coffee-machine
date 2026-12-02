@@ -1,4 +1,3 @@
-# src/ota_installer/style/rich_colors.py
 from enum import StrEnum, auto
 
 
@@ -14,13 +13,10 @@ class RichColors(StrEnum):
         """Constructs the tag for the rich style."""
         return f"[/{self.value}]" if closing else f"[{self.value}]"
 
-    def beginning(self):
+    def beginning(self) -> str:
         """Constructs the beginning tag for the rich style."""
         return self.tag()
 
-    def ending(self):
+    def ending(self) -> str:
         """Constructs the ending tag for the rich style."""
         return self.tag(closing=True)
-
-
-# src/ota_installer/style/rich_colors.py

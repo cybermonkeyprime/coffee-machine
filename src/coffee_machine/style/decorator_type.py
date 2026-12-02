@@ -22,8 +22,8 @@ class ColorType(Enum):
     WHITE = RichColors.WHITE
 
     def print(self, endlines=1) -> Callable:
-        endlines: str = get_newlines(interval=endlines)
-        return print_in_color(style=self.value, end=endlines)
+        ending: str = calculate_newlines(interval=endlines)
+        return print_in_color(style=self.value, end=ending)
 
     def input(self) -> Callable:
         return input_in_color(style=self.value)
@@ -31,11 +31,11 @@ class ColorType(Enum):
     def colorize(self) -> decorator.Colorizer:
         return decorator.Colorizer(style=self.value)
 
-    def figletize(self):
+    def figletize(self) -> decorator.StyledFigletPrinter:
         return decorator.StyledFigletPrinter(
             font=FontType.SLANT, use_output=True, style=self.value
         )
 
 
-def get_newlines(interval: int = 1) -> str:
+def calculate_newlines(interval: int = 1) -> str:
     return "\n" * interval if interval > 0 else ""
