@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 
 from .drinks import DRINK_CONFIG, ItemSpec
-from .style.decorator_type import ColorType
+from .style.style_type import StyleType
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -20,17 +20,17 @@ class MenuItemRenderer:
         price: Decimal = self.specs.price
         return f"${price:.2f}"
 
-    @ColorType.YELLOW.print()
+    @StyleType.YELLOW.print()
     def drink_info(self) -> str:
         return f"{self.drink_name:<12} {self.drink_price:>7}"
 
 
-@ColorType.WHITE.print(endlines=2)
+@StyleType.WHITE.print(endlines=2)
 def get_menu_title() -> str:
     return "Drink Menu"
 
 
-@ColorType.GREEN.print(endlines=2)
+@StyleType.GREEN.print(endlines=2)
 def get_menu_separator() -> str:
     return "-" * 21
 

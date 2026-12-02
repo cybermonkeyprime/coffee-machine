@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from ..style.decorator_type import ColorType
+from ..style.style_type import StyleType
 
 
 @dataclass(slots=True, kw_only=True)
@@ -32,16 +32,16 @@ class TransactionHandler:
         return self.money_received < self.item_cost
 
 
-@ColorType.GREEN.print(endlines=2)
+@StyleType.GREEN.print(endlines=2)
 def get_cash_collected(change: Decimal) -> str:
     return f"Cash collected is ${change:.2f}"
 
 
-@ColorType.GREEN.print(endlines=2)
+@StyleType.GREEN.print(endlines=2)
 def has_change_message(change: Decimal) -> str:
     return f"Your change is ${change:.2f}"
 
 
-@ColorType.RED.print(endlines=2)
+@StyleType.RED.print(endlines=2)
 def transaction_failure_message() -> str:
     return "Sorry! That's not enough money. Money refunded."

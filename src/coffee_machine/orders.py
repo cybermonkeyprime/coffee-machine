@@ -11,7 +11,7 @@ from .ingredients import (
 from .money.coinage import calculate_total_inserted, request_coinage
 from .money.transactions import TransactionHandler
 from .resources import RESOURCES, ResourceValidator
-from .style.decorator_type import ColorType
+from .style.style_type import StyleType
 
 
 class PrepStep(StrEnum):
@@ -19,7 +19,7 @@ class PrepStep(StrEnum):
     BLEND_ORDER = "Blendng it all together ..."
     HEAT_ORDER = "Heating to 96°C ..."
 
-    @ColorType.YELLOW.print(endlines=2)
+    @StyleType.YELLOW.print(endlines=2)
     def render(self) -> str:
         return self.value
 
@@ -40,7 +40,7 @@ class OrderMaker:
     def add_ingredients(self) -> None:
         IngredientRenderer(drink=self.item_name).render_all()
 
-    @ColorType.YELLOW.print()
+    @StyleType.YELLOW.print()
     def give_order(self) -> str:
         return f"Here is your {self.item_name.title()}!☕"
 

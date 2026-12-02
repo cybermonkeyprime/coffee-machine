@@ -11,7 +11,7 @@ from .menu import get_drink_menu
 from .orders import OrderDirector
 from .prompt import get_prompt
 from .resources import RESOURCES
-from .style.decorator_type import ColorType
+from .style.style_type import StyleType
 from .versioning.version_config import SoftwareVersion
 
 
@@ -29,8 +29,8 @@ class StrType(StrEnum):
     def render(self) -> str:
         decorator_map: frozendict[StrType, Callable] = frozendict(
             {  # pyrefly: ignore [bad-argument-count]
-                StrType.INVALID_OPTION: ColorType.RED.print(endlines=2),
-                StrType.REQUEST_ORDER: ColorType.GREEN.colorize(),
+                StrType.INVALID_OPTION: StyleType.RED.print(endlines=2),
+                StrType.REQUEST_ORDER: StyleType.GREEN.colorize(),
             }
         )
         decorator: Callable | None = decorator_map.get(self)
@@ -44,13 +44,13 @@ class StrType(StrEnum):
 STATUS = Status(is_on=True, profit=Decimal(0.0))
 
 
-@ColorType.YELLOW.print()
+@StyleType.YELLOW.print()
 def get_report() -> str:
     RESOURCES.get_all_info()
     return f"Money: ${STATUS.profit:.2f}"
 
 
-@ColorType.YELLOW.print()
+@StyleType.YELLOW.print()
 def turn_off() -> str:
     STATUS.is_on = False
     return "Thank you!"

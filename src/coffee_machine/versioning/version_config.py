@@ -1,6 +1,6 @@
 from enum import Enum
 
-from ..style.decorator_type import ColorType
+from ..style.style_type import StyleType
 
 
 class SoftwareVersion(Enum):
@@ -16,6 +16,6 @@ class SoftwareVersion(Enum):
         }
 
     @classmethod
-    @ColorType.YELLOW.figletize()
+    @StyleType.YELLOW.figletize()
     def header(cls) -> str:
         return cls.TITLE.value

@@ -2,7 +2,7 @@ from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from enum import StrEnum, auto
 
-from .style.decorator_type import ColorType
+from .style.style_type import StyleType
 
 
 class ResourceType(StrEnum):
@@ -49,7 +49,7 @@ class ResourceBase(Mapping[str, int]):
 
 @dataclass(init=False, slots=True, kw_only=True)
 class Resources(ResourceBase):
-    @ColorType.YELLOW.print()
+    @StyleType.YELLOW.print()
     def get_resource_info(self, key: str) -> str:
         from .ingredients import Ingredients, UnitType
 
@@ -107,6 +107,6 @@ class ResourceValidator:
         return True
 
 
-@ColorType.RED.print()
+@StyleType.RED.print()
 def error_response(*, message):
     return message
