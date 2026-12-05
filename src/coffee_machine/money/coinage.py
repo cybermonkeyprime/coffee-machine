@@ -48,21 +48,27 @@ class CoinType(Enum):
     def denomination(self) -> Denomination:
         return Denomination(coin_type=self, price=self.value)
 
+    @classmethod
+    def mapping(cls) -> frozendict[str, Denomination]:
+        return frozendict(
+            {  # pyrefly: ignore[bad-argument-count]
+                member.name.lower(): member.denomination for member in cls
+            }
+        )
 
-COIN_CONFIG: frozendict[str, Denomination] = frozendict(
-    {  # pyrefly: ignore[bad-argument-count]
-        member.name.lower(): member.denomination for member in CoinType
-    }
-)
+
+COIN_CONFIG: frozendict[str, Denomination] = CoinType.mapping()
+
+INITIAL_VALUE: Decimal = Decimal(value="0")
 
 
 def calculate_total_inserted() -> Decimal:
 
     total: Decimal = sum(
         (member.denomination.get_total_value() for member in CoinType),
-        start=Decimal(value="0"),
+        start=INITIAL_VALUE,
     )
-    return max(total, Decimal(value="0"))
+    return max(total, INITIAL_VALUE)
 
 
 @ColorTransform.WHITE.print(endlines=2)
